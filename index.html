@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>釣魚潮汐 — 出海之前，先看潮汐！</title>
+<meta name="description" content="釣魚潮汐：香港＋台灣潮汐、風勢、海浪推算、月相、自訂地點、漁獲記錄、AI 認魚、AR 量魚、匯出，一個 App 一應俱全。出海前一眼掌握最佳時機。">
+<meta property="og:title" content="釣魚潮汐 — 出海之前，先看潮汐！">
+<meta property="og:description" content="香港＋台灣潮汐、風勢、海浪推算、月相、自訂地點、漁獲記錄、AI 認魚、AR 量魚、匯出，一個 App 一應俱全。">
+<meta property="og:image" content="assets/hero.png">
+<meta property="og:type" content="website">
+<style>
+  :root{--navy:#16223C;--navy2:#0F1830;--gold:#F5A623;--cream:#FFF3DC;--ink:#1c2436;--muted:#5b6478;--line:#e7ddc4}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;color:var(--ink);background:#fffdf6;line-height:1.7}
+  a{color:inherit}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{background:var(--navy);color:var(--cream)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+  .brand{font-size:20px;font-weight:800;letter-spacing:.5px;text-decoration:none}
+  .brand span{color:var(--gold)}
+  header nav a{color:var(--cream);text-decoration:none;font-size:15px;margin-left:18px;opacity:.9}
+  header nav a:hover{color:var(--gold)}
+  .hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);color:var(--cream);text-align:center;padding:44px 0 56px}
+  .hero img{width:100%;max-width:760px;border-radius:16px;display:block;margin:0 auto 28px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+  .hero h1{font-size:40px;line-height:1.25;letter-spacing:1px}
+  .hero h1 span{color:var(--gold)}
+  .hero p.lead{font-size:19px;margin:14px auto 6px;max-width:640px;opacity:.95}
+  .hero p.sub{font-size:15px;opacity:.75;margin-bottom:26px}
+  .btn{display:inline-block;background:var(--gold);color:#16223C;font-weight:800;font-size:18px;padding:14px 30px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(245,166,35,.4)}
+  .btn:hover{filter:brightness(1.06)}
+  .btn-note{font-size:13px;opacity:.7;margin-top:10px}
+  section{padding:56px 0}
+  section h2{font-size:28px;text-align:center;margin-bottom:8px;color:var(--navy)}
+  section .kicker{text-align:center;color:var(--muted);margin-bottom:32px}
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card .ic{font-size:30px}
+  .card h3{font-size:18px;margin:10px 0 6px;color:var(--navy)}
+  .card p{font-size:15px;color:var(--muted)}
+  .spot-title{text-align:center;font-size:22px;color:var(--navy);margin-bottom:18px}
+  .spot-title span{color:var(--gold)}
+  .spotlight{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-bottom:36px}
+  .spot{background:#fffdf6;border:2px solid var(--gold);border-radius:16px;padding:26px;box-shadow:0 4px 18px rgba(245,166,35,.15)}
+  .spot .ic{font-size:36px}
+  .spot h3{font-size:21px;margin:12px 0 8px;color:var(--navy)}
+  .spot p{font-size:16px;color:var(--ink)}
+  .other-title{text-align:center;font-size:20px;color:var(--navy);margin-bottom:18px}
+  .tide-curve{text-align:center}
+  .tide-curve img{width:100%;max-width:860px;display:block;margin:0 auto 18px;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(22,34,60,.12)}
+  .tide-curve p.cap{max-width:680px;margin:0 auto;font-size:16px;color:var(--muted)}
+  .tide-curve p.cap b{color:var(--navy)}
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .shots figure{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .shots img{width:100%;display:block;aspect-ratio:9/13;object-fit:cover;object-position:top}
+  .shots figcaption{padding:14px 16px;font-size:15px}
+  .shots figcaption b{display:block;color:var(--navy);font-size:16px;margin-bottom:2px}
+  .videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;justify-items:center}
+  .videos blockquote{margin:0 !important;min-width:280px !important}
+  .about{background:var(--navy);color:var(--cream);text-align:center}
+  .about h2{color:var(--cream)}
+  .about p{max-width:600px;margin:0 auto 22px;opacity:.92}
+  .about .handle{font-size:22px;font-weight:800;color:var(--gold);text-decoration:none}
+  .btn-ghost{display:inline-block;border:2px solid var(--gold);color:var(--gold);font-weight:700;font-size:16px;padding:11px 26px;border-radius:999px;text-decoration:none}
+  footer{background:var(--navy2);color:rgba(255,243,220,.65);font-size:14px;text-align:center;padding:26px 20px}
+  footer a{color:var(--cream)}
+  @media (max-width:600px){.hero h1{font-size:30px}.hero p.lead{font-size:17px}section{padding:40px 0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">🎣 釣魚潮汐 <span>@feilung_fishing</span></a>
+    <nav>
+      <a href="#features">功能</a>
+      <a href="#shots">畫面</a>
+      <a href="#videos">影片</a>
+      <a href="https://www.instagram.com/feilung_fishing/">Instagram</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <img src="assets/hero.png" alt="釣魚潮汐 — 出海之前，先看潮汐！">
+    <h1>出海之前，<span>先看潮汐！</span></h1>
+    <p class="lead">出海前一眼掌握最佳時機。香港＋台灣潮汐、風勢、海浪推算、月相、自訂地點、漁獲記錄、AI 認魚、AR 量魚、匯出，一個 App 一應俱全。</p>
+    <p class="sub">由香港釣魚愛好者親手開發，所有資料均為出海而設。</p>
+    <a class="btn" href="https://apps.apple.com/hk/app/%E9%87%A3%E9%AD%9A%E6%BD%AE%E6%B1%90/id6831904857"> 在 App Store 免費下載</a>
+    <p class="btn-note">免費下載 · iPhone 適用</p>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>一個 App，辦妥出海前所有準備</h2>
+    <p class="kicker">無需逐一瀏覽多個網站，開啟 App 一看便知今日是否適合出海。</p>
+    <h3 class="spot-title">★ 重點功能</h3>
+    <div class="spotlight">
+      <div class="spot">
+        <div class="ic">📍</div>
+        <h3>自訂地點看潮汐</h3>
+        <p>長按地圖任意位置即可新增自訂釣點，即時查看該處潮汐、風速及浪高，無論香港、台灣、日本或世界各地海邊均可使用。</p>
+      </div>
+      <div class="spot">
+        <div class="ic">📏</div>
+        <h3>AR 量魚</h3>
+        <p>以 AR 量度魚身長度，標示魚頭魚尾即可量度，結果直接儲存於漁獲記錄，拍照時順道量度。</p>
+      </div>
+      <div class="spot">
+        <div class="ic">🐟</div>
+        <h3>AI 認魚</h3>
+        <p>內建自家訓練模型，可辨認 210 款魚種，拍照即時辨認，結果僅供參考。</p>
+      </div>
+      <div class="spot">
+        <div class="ic">📤</div>
+        <h3>匯出漁獲</h3>
+        <p>一鍵匯出漁獲相片，可選 IG 格式，方便分享至社交平台。</p>
+      </div>
+      <div class="spot">
+        <div class="ic">💨</div>
+        <h3>風勢預測</h3>
+        <p>風向、平均風速、最大陣風，逐時預測，僅供參考。</p>
+      </div>
+      <div class="spot">
+        <div class="ic">🌊</div>
+        <h3>海浪推算</h3>
+        <p>浪高推算，配合潮汐曲線一同顯示，僅供參考。</p>
+      </div>
+      <div class="spot">
+        <div class="ic">⌚</div>
+        <h3>手錶功能</h3>
+        <p>Apple Watch 及 Wear OS 手錶 App，手腕一眼看到潮汐曲線、漲潮或退潮中，以及風速，出海無需取出電話。</p>
+      </div>
+    </div>
+    <h3 class="other-title">其他功能</h3>
+    <div class="features">
+      <div class="card">
+        <div class="ic">🌊</div>
+        <h3>香港＋台灣潮汐</h3>
+        <p>14 個天文台測站、台灣 266 個測站，即日、7 日、14 日潮汐曲線一目了然。</p>
+      </div>
+      <div class="card">
+        <div class="ic">🌙</div>
+        <h3>月相</h3>
+        <p>日出日落、月出月落及月相盈虧，配合潮汐一同查看。</p>
+      </div>
+      <div class="card">
+        <div class="ic">📷</div>
+        <h3>一按即拍</h3>
+        <p>桌面小工具一按即拍，自動記錄時間、地點及潮汐，不會錯過任何漁獲。</p>
+      </div>
+      <div class="card">
+        <div class="ic">🗺️</div>
+        <h3>漁獲記錄＋地圖</h3>
+        <p>每次漁獲自動儲存，個人漁獲地圖標示你曾到訪的地點及釣獲位置。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tide-curve">
+  <div class="wrap">
+    <h2>潮汐曲線圖</h2>
+    <p class="kicker">全日潮汐曲線一目了然，出海前一眼掌握最佳時機。</p>
+    <img src="assets/tide-curve.jpg" alt="釣魚潮汐潮汐曲線圖：蚊洲 12 月 10 日，全日漲退潮時間、潮高、風速及浪高">
+    <p class="cap"><b>漲退潮時間、潮高、風速及浪高同圖顯示。</b>示例：蚊洲 12 月 10 日，全日時段、風勢及海況推算一覽無遺。</p>
+  </div>
+</section>
+
+<section id="shots" style="background:#fdf6e3">
+  <div class="wrap">
+    <h2>App 畫面</h2>
+    <p class="kicker">真實 App 介面，直接由宣傳片擷取。</p>
+    <div class="shots">
+      <figure>
+        <img src="assets/shot-tide.jpg" alt="釣魚潮汐潮汐曲線畫面：西江 30-2 潮汐、風速、浪高">
+        <figcaption><b>潮汐曲線</b>選擇日期與釣點，潮汐、風速、浪高一次看清。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/shot-weather.jpg" alt="釣魚潮汐天氣及風勢預測畫面">
+        <figcaption><b>天氣＋風勢</b>全港天氣預報、風向風速、最大陣風，即日、7 日、14 日隨時查閱。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/shot-map.jpg" alt="釣魚潮汐漁獲地圖畫面">
+        <figcaption><b>漁獲地圖</b>附有位置的漁獲會顯示於地圖上，自家釣獲分組一目了然。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="wrap">
+    <h2>Instagram 宣傳片</h2>
+    <p class="kicker">兩段介紹影片：一次出海實測，以及一次完整功能導覽。</p>
+    <div class="videos">
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dgp2wU7P3xe/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:1px;max-width:540px;min-width:326px;padding:0;width:calc(100% - 2px)">
+        <a href="https://www.instagram.com/reel/Dgp2wU7P3xe/" target="_blank" rel="noopener">於 Instagram 觀看此 Reels：12 月 6 日出海實測 — 雞魚、石崇、赤鱲、黃腳鱲，拍照即辨認魚種，自動記錄時間、地點、潮汐。</a>
+      </blockquote>
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgrQiRxPC1b/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:1px;max-width:540px;min-width:326px;padding:0;width:calc(100% - 2px)">
+        <a href="https://www.instagram.com/reel/DgrQiRxPC1b/" target="_blank" rel="noopener">於 Instagram 觀看此 Reels：「出海之前，睇咗潮汐先！」— 完整功能導覽：一按即拍、14 個測站、離岸海況、漁獲地圖、AI 認魚。</a>
+      </blockquote>
+    </div>
+    <script async src="//www.instagram.com/embed.js"></script>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap">
+    <h2>作者</h2>
+    <p><a class="handle" href="https://www.instagram.com/feilung_fishing/">肥龍艇 @feilung_fishing</a></p>
+    <p>釣魚潮汐的作者。平日在 Instagram 分享出海實測及漁獲，這個 App 正是為了方便自己出海而開發。</p>
+    <a class="btn-ghost" href="https://www.instagram.com/feilung_fishing/">於 Instagram 追蹤 @feilung_fishing</a>
+  </div>
+</section>
+
+<footer>
+  <p>支援：Instagram DM <a href="https://www.instagram.com/feilung_fishing/">@feilung_fishing</a> &nbsp;·&nbsp; <a href="privacy-policy-new.html">私隱政策</a></p>
+  <p>© 2026 feilung_fishing</p>
+</footer>
+
+</body>
+</html>
